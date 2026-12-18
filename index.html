@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business Strategy | جلسة 90 دقيقة</title>
+<meta name="description" content="جلسة المجموعة الثالثة مع سلايدات Chapter 6 و7 وتسجيلات NotebookLM.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#122332;--dim:#4d5d68;--navy:#142b3b;--ocean:#0a635c;--foam:#e7f5ef;--paper:#fff;--ground:#eeefeb;--line:#d7dfdc;--copper:#f1c484;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink)}
+body{margin:0;background:var(--ground);line-height:1.55}
+button,select,a{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.45}
+button,select{min-height:42px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:white;padding:.48rem .72rem}
+button:hover:not(:disabled){border-color:var(--ocean)}
+a{color:var(--ocean);text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:3px solid #bf722a;outline-offset:3px}
+.skip{position:absolute;top:-60px;padding:10px;background:white;z-index:5}
+.skip:focus{top:10px}
+.shell{max-width:1450px;margin:auto;padding:0 30px 50px}
+.top{background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:26px 35px;margin-bottom:24px;border-radius:0 0 22px 22px;border-bottom:5px solid #49897d}
+.eyebrow{color:var(--copper);font-size:.9rem;font-weight:650}
+.eyebrow span{margin:0 .32rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2rem,5vw,4rem);line-height:1.06;letter-spacing:-.035em;text-align:right;margin:6px 0 8px}
+.brand p{color:#d2e1e6}
+.facts{flex:none;display:flex;gap:14px}
+.facts div{min-width:122px;padding:10px 15px;border:1px solid #53717c;border-radius:12px;background:#1c394b}
+.facts strong{display:block;color:var(--copper);font-size:2rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.facts span{font-size:.87rem;color:#e3ecef}
+.layout{display:grid;grid-template-columns:minmax(236px,285px) minmax(0,1fr);gap:20px;align-items:start}
+.agenda,.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.agenda{padding:16px;position:sticky;top:14px}
+.agenda-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+h2{font-size:1.16rem;line-height:1.3}
+#completed-count{font-size:.84rem;color:var(--dim);direction:ltr}
+progress{width:100%;height:7px;accent-color:var(--ocean);margin:.8rem 0}
+#agenda{display:grid;gap:7px}
+.agenda-item{width:100%;text-align:right;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .5rem;align-items:center;padding:9px 11px;border-color:transparent}
+.agenda-item[aria-current=true]{background:var(--foam);border-color:#9dc8bb;color:#113d38}
+.agenda-item .time{font-size:.8rem;color:var(--dim);direction:ltr;unicode-bidi:isolate}
+.agenda-item .state{grid-column:1/-1;color:var(--ocean);font-size:.76rem}
+.sources{padding-top:14px;margin-top:13px;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650}
+.sources a{display:block;margin-top:8px;font-size:.83rem;text-align:right}
+main{display:grid;gap:14px;min-width:0}
+.panel{padding:18px 20px}
+.current{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.current h2{font-size:clamp(1.35rem,2.5vw,2rem)}
+.current p,.sound p,.deck-top p{color:var(--dim);font-size:.9rem;margin-top:4px}
+.kicker{font-size:.85rem;color:var(--ocean);font-weight:650;text-align:right}
+.timer{min-width:164px;text-align:center;border-right:1px solid var(--line);padding-right:14px}
+.timer small{display:block;color:var(--dim)}
+.timer strong{font-size:1.65rem;font-variant-numeric:tabular-nums}
+.timer-actions,.finish,.speeds{display:flex;gap:6px;align-items:center;justify-content:center}
+.primary{background:var(--ocean);color:white;border-color:var(--ocean);font-weight:650}
+.primary:hover:not(:disabled){background:#084b46;color:white}
+.secondary{border-color:#9fb0ad}
+.sound-top,.deck-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.select-label{display:grid;gap:3px;font-size:.75rem;color:var(--dim)}
+select{padding:.35rem .5rem;max-width:100%;font-size:.9rem;min-width:0}
+.selectors{display:flex;gap:8px;min-width:0;max-width:63%}
+.slide-select{min-width:0}
+#track{min-width:180px}
+audio{display:block;width:100%;height:42px}
+.speeds{justify-content:flex-start;margin-top:7px}
+.speeds button{min-height:33px;padding:.15rem .55rem;font-size:.84rem}
+.speeds [aria-pressed=true]{background:var(--foam);border-color:#9dc8bb;color:#104b41}
+#audio-status:empty{display:none}
+.reader{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(195px,1fr);gap:12px;align-items:stretch}
+.slide{background:#f6f8f4;border:1px solid #cfdad8;border-radius:12px;min-height:325px;padding:22px;color:#152a3a;overflow-wrap:anywhere}
+.slide-meta{display:flex;justify-content:space-between;gap:.5rem;border-bottom:1px solid #cad5d2;padding-bottom:8px;font-size:.8rem;color:#495e67}
+.slide h3{font-size:clamp(1.3rem,2.2vw,2rem);line-height:1.2;margin:16px 0 12px}
+.slide li,.slide .graphic{margin-bottom:8px;line-height:1.42}
+.slide ul{padding-inline-start:1.15rem;margin:0}
+.slide-image{width:100%;display:block;margin-top:10px;border:1px solid var(--line)}
+.speaker{background:var(--navy);padding:16px;color:#f2f6f6;border-radius:12px;display:flex;flex-direction:column}
+.speaker h3{color:var(--copper);font-size:1.05rem;margin-bottom:10px}
+.speaker p{margin-bottom:12px}
+.speaker a{color:#c8eadf;margin-top:auto;font-size:.88rem}
+.slide-controls{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+#slide-count{color:var(--dim);font-variant-numeric:tabular-nums}
+.activity p{margin-top:8px}
+.activity .question{background:var(--foam);padding:10px 13px;border-inline-start:3px solid var(--ocean);border-radius:7px;margin:14px 0}
+.activity details{margin-bottom:12px}
+.finish{justify-content:flex-start;margin-top:12px}
+.matrix{border-collapse:collapse;width:100%;font-size:.9rem;text-align:left}
+.matrix td,.matrix th{border:1px solid #bdcfca;padding:8px}
+.matrix th{background:#e1ece7}
+@media(max-width:960px){.layout{grid-template-columns:205px minmax(0,1fr)}.shell{padding-inline:16px}.reader{grid-template-columns:1fr}.slide{min-height:255px}.selectors{max-width:61%}}
+@media(max-width:680px){.shell{padding:0 10px 30px}.top{padding:20px 15px;align-items:flex-start;gap:14px;flex-direction:column;margin-bottom:12px}.facts{gap:8px}.facts div{min-width:106px;padding:7px 10px}.facts strong{font-size:1.5rem}.layout{display:block}.agenda{position:static;margin-bottom:12px}.panel{padding:14px}.current{align-items:flex-start}.timer{min-width:130px;padding-right:8px}.timer-actions button{font-size:.84rem;padding:.35rem .45rem}.sound-top,.deck-top{align-items:stretch;flex-direction:column}.selectors{max-width:100%;display:grid;grid-template-columns:105px minmax(0,1fr)}.slide{padding:14px}.slide h3{margin-top:12px}}
+@media print{.sound,.timer,.slide-controls,.finish,.agenda{display:none}.layout{display:block}.speaker{background:white;color:black}.speaker h3{color:black}}
+
+
+.source-label{margin-top:8px;font-size:.87rem;color:var(--dim);overflow-wrap:anywhere;text-align:right}
+</style>
+</head>
+<body>
+<a class="skip" href="#study">انتقل للمحتوى</a>
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <span class="eyebrow">EMBA <span aria-hidden="true">/</span> المجموعة الثالثة</span>
+      <h1 dir="ltr">Business Strategy</h1>
+      <p>Chapter 6 وChapter 7</p>
+    </div>
+    <div class="facts">
+      <div><strong>90</strong><span>دقيقة للجلسة</span></div>
+      <div><strong dir="ltr" id="audio-total">73:11</strong><span>تسجيل NotebookLM</span></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="agenda" aria-label="خطة الجلسة">
+      <div class="agenda-head"><h2>خطة الجلسة</h2><span id="completed-count">0 / 7</span></div>
+      <progress id="overall" value="0" max="5400" aria-label="الأجزاء المكتملة"></progress>
+      <nav id="agenda" aria-label="أجزاء الجلسة"></nav>
+      <details class="sources">
+        <summary>المراجع</summary>
+        <div class="source-label">Wheelen_smbp12_ppt_06.ppt</div>
+        <div class="source-label">Wheelen_smbp12_ppt_07.ppt</div>
+        <div class="source-label">دليل المجموعة</div>
+        <div class="source-label">التسجيلات من NotebookLM</div>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.petroleum.gov.eg/ar-eg/media-center/news/news-pages/Pages/mop_20082025_01.aspx">وزارة البترول · توسعة MIDOR</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://eprom.com.eg/portfolio/midor/">EPROM · خدمات MIDOR</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://disclosures.ifc.org/project-detail/ESRS/29128/erc-refinery">IFC · مشروع ERC</a>
+      </details>
+    </aside>
+
+    <main id="study">
+      <section class="panel current" aria-label="الجزء الحالي">
+        <div><div class="kicker" id="part-range" dir="ltr"></div><h2 id="part-title"></h2><p id="part-detail"></p></div>
+        <div class="timer">
+          <small>الوقت المتبقي</small>
+          <strong id="timer-time" dir="ltr" role="timer"></strong>
+          <div class="timer-actions">
+            <button id="timer-toggle" type="button" class="primary">ابدأ الوقت</button>
+            <button id="timer-reset" type="button" class="secondary">إعادة</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel sound" aria-labelledby="sound-header">
+        <div class="sound-top">
+          <div><h2 id="sound-header">صوت NotebookLM</h2><p id="track-title"></p></div>
+          <label class="select-label">
+            <span>اختار التسجيل</span>
+            <select id="track"></select>
+          </label>
+        </div>
+        <audio id="audio" controls preload="metadata" aria-label="مشغل تسجيلات NotebookLM"></audio>
+        <p id="audio-status" role="status"></p>
+        <div class="speeds" aria-label="سرعة التشغيل" dir="ltr">
+          <button type="button" data-speed="0.85">0.85×</button>
+          <button type="button" data-speed="1" aria-pressed="true">1×</button>
+          <button type="button" data-speed="1.2">1.2×</button>
+          <button type="button" data-speed="1.35">1.35×</button>
+        </div>
+      </section>
+
+      <section class="panel deck" aria-labelledby="deck-heading">
+        <header class="deck-top">
+          <div><h2 id="deck-heading">السلايدات</h2><p id="deck-caption">النص المستخرج من ملفات PowerPoint، مع شرح بالعربي.</p></div>
+          <div class="selectors">
+            <label class="select-label"><span>الفصل</span><select id="chapter" dir="ltr"><option value="6">Chapter 6</option><option value="7">Chapter 7</option></select></label>
+            <label class="select-label slide-select"><span>السلايد</span><select id="slide-select" dir="ltr"></select></label>
+          </div>
+        </header>
+        <div class="reader">
+          <div class="slide" id="slide" dir="ltr">
+            <div class="slide-meta"><span id="slide-stamp"></span><span>Wheelen &amp; Hunger</span></div>
+            <h3 id="slide-title"></h3>
+            <div id="slide-content"></div>
+          </div>
+          <aside class="speaker">
+            <h3>اتكلم مع السلايد</h3>
+            <p id="speaker-text"></p>
+          </aside>
+        </div>
+        <div class="slide-controls">
+          <button type="button" id="prev-slide">السابق</button>
+          <span id="slide-count" dir="ltr" aria-live="polite"></span>
+          <button type="button" id="next-slide">التالي</button>
+        </div>
+      </section>
+
+      <section class="panel activity" aria-labelledby="activity-heading">
+        <h2 id="activity-heading">نفّذ الجزء ده</h2>
+        <p id="part-note"></p>
+        <p class="question" id="part-question"></p>
+        <details><summary>اعرض إجابة مقترحة</summary><p id="part-answer"></p></details>
+        <div class="finish">
+          <button type="button" id="mark-done" class="secondary">علّم الجزء كمكتمل</button>
+          <button type="button" id="next-part" class="primary">الجزء التالي</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<noscript>افتح الملف في متصفح يدعم JavaScript لتشغيل الصوت والتنقل في السلايدات.</noscript>
+<script type="application/json" id="lesson-data">{"slides":[{"ch":6,"n":1,"title":"Strategy Formulation","note":"خلي دي أول صفحة. التشخيص جمعنا من Chapters 4 و5. دلوقتي الوحدة هتختار طريقة المنافسة.","lines":["STRATEGIC MANAGEMENT & BUSINESS POLICY","12TH EDITION","THOMAS L. WHEELEN       J. DAVID HUNGER"]},{"ch":6,"n":2,"title":"Situation Analysis","note":"اربط الفرصة بقدرة داخلية محددة، وبعدها شوف نقطة الضعف اللي ممكن تعطل التنفيذ. في خدمات المصافي، طلب السوق على الاعتمادية فرصة، وقدرة الشركة على تنسيق التشغيل والصيانة نقطة قوة لو عندك دليل عليها.","lines":["Strategy formulation- concerns developing a corporation’s mission, objectives, strategies and policies","Situation Analysis- the process of finding a strategic fit between external opportunities and internal strengths while working around external and internal weaknesses"]},{"ch":6,"n":3,"title":"SWOT","note":"صنّف العوامل قبل ما تختار قرار. سمعة الخدمة قوة محتملة، نقص بيانات الأعطال ضعف، زيادة الطلب فرصة، ودخول منافس بتكلفة أقل تهديد.","lines":["SWOT- Strengths-Weaknesses-Opportunities-Threats","Strategy= opportunity/capacity","Opportunity has no real value unless a company has the capacity to take advantage of that opportunity"]},{"ch":6,"n":4,"title":"Criticisms of SWOT","note":"قائمة طويلة من غير أولويات ممكن كل فريق يطلع منها بقرار مختلف. اختار العوامل المؤثرة فعلًا واكتب دليلًا لكل واحد وموعدًا لمراجعته.","lines":["Criticisms of SWOT analysis","Generates lengthy lists","Uses no weights to reflect priorities","Uses ambiguous words and phrases","Same factor can be in 2 categories","No obligation to verify opinion with data or analysis","Requires only a single level of analysis","No logical link to strategy implementation"]},{"ch":6,"n":5,"title":"SFAS","note":"خد العوامل الأهم من EFAS وIFAS. الوزن يقيس الأهمية، والتقييم يقيس الاستجابة أو الأداء. عامل وزنه 0.20 وتقييمه 4 يساهم بـ0.80. بعد الاختيار راجع الأوزان عشان مجموعها يبقى 1.","lines":["Generating a Strategic Factors Analysis Summary (SFAS) Matrix","SFAS summarizes an organization’s strategic factors by combining the external factors from the EFAS Table with the internal factors from the IFAS Table"]},{"ch":6,"n":6,"title":"SFAS Matrix","note":"السلايد رسمة في الملف. اقرا أي صف من العامل، للوزن، للتقييم، للنتيجة، وبعدها بص على مدة الأثر والتعليق. مثال تدريبي: ضغط المنافسة 0.25 × 2 = 0.50، فجودة الدليل على التصنيف مهمة.","lines":[]},{"ch":6,"n":7,"title":"Propitious Niche","note":"الـNiche شريحة محددة لها احتياج. تبقى مناسبة لو قدرات الشركة تلبّيه والسوق يستحمل مورد متخصص. ابحث عن فرصة يتقابل فيها الطلب مع إمكانية خدمة مربحة.","lines":["Finding a Propitious Niche","Propitious niche- where an organization can use its core competencies to take advantage of a particular market opportunity and the niche is just large enough for one firm to satisfy its demand","Strategic sweet spot- a company is able to satisfy customers’ needs in a way that rivals cannot","Strategic window- a unique market opportunity that is available for a particular time"]},{"ch":6,"n":8,"title":"Strategic Window","note":"اسأل نفسك لو الفرصة متاحة طول الوقت، أو مرتبطة بتجديد عقود أو توقيت معين. لو نافذة السوق قصيرة، الجاهزية بتبقى جزءًا من القرار.","lines":[]},{"ch":6,"n":9,"title":"Mission and Objectives","note":"قبل تقييم البدائل ارجع للهدف. لو المطلوب نمو ربحي، زيادة عدد العقود وحدها ممكن تحقق حجم على حساب الهامش. حدّد مقياس نجاح وزمن قبل الاختيار.","lines":["Review of Mission and Objectives","A re-examination of an organization’s current mission and objectives must be made before alternative strategies can be generated and evaluated","Performance problems can derive from inappropriate (narrow or too broad) mission statements and objectives"]},{"ch":6,"n":10,"title":"TOWS Matrix","note":"SO استغل قوة لاقتناص فرصة. ST استخدم قوة أمام تهديد. WO استغل فرصة لمعالجة ضعف. WT خفّض التعرض للضعف والتهديد. اكتب كل بديل بصيغة فعل ونتيجة.","lines":["TOWS Matrix- illustrates how the external opportunities and threats can be matched with internal strengths and weaknesses to result in 4 possible strategic alternatives","Provides a means to brainstorm alternative strategies","Forces managers to create various kinds of growth and retrenchment strategies","Used to generate corporate as well as business strategies"]},{"ch":6,"n":11,"title":"TOWS Matrix · تطبيق","note":"رسم تدريبي: لو قوتك دمج التشغيل والصيانة، والفرصة طلب على خدمات مشتركة، SO هو عرض عقد متكامل. لو البيانات ضعيفة، WO هو بدء العقد بمرحلة قياس الـbaseline.","lines":[]},{"ch":6,"n":12,"title":"Business Strategy","note":"اختار سوقًا ووحدة أعمال. اسأل: العميل ده يختارنا على أساس إيه؟ وبعدين حدّد كيف تثبت إن الميزة مستمرة مقارنة بالبدائل.","lines":["Business strategy focuses on improving the competitive position of a company’s or business unit’s products or services within the specific industry or market segment it serves"]},{"ch":6,"n":13,"title":"Competitive and Cooperative Strategy","note":"المنافسة تحدد طريقة التفوق، والتعاون يمدك بقدرة أو قناة أو تقنية. ممكن شركة تنافس في التشغيل وتتعاون مع مزود أجهزة أو تدريب.","lines":["Business strategy is comprised of:","Competitive strategy","Cooperative strategy"]},{"ch":6,"n":14,"title":"Porter’s Competitive Strategies","note":"اشرح المحورين. مصدر الميزة: تكلفة أو قيمة مميزة. مدى السوق: واسع أو شريحة. بتقاطع المحورين تحصل على أربع اختيارات.","lines":["Porter’s competitive strategies","Lower cost strategy- the ability of a company or a business unit to design, produce and market a comparable product more efficiently than its competitors","Differentiation strategy- the ability of a company or a business unit to provide a unique or superior value to the buyer in terms of product quality, special features, or after sale service"]},{"ch":6,"n":15,"title":"Cost Leadership","note":"اختبر تكلفة الوحدة القابلة للمقارنة عند مستوى جودة متقارب. الحجم والاستغلال والعمليات المعيارية عوامل محتملة. انخفاض السعر وحده ما يكفيش لإثبات انخفاض التكلفة.","lines":["Porter’s competitive strategies","Cost leadership- a lower-cost competitive strategy that aims at the broad mass market and requires efficient scale facilities, cost reductions, cost and overhead control; avoids marginal customers, cost minimization in R&D, service, sales force and advertising","Provides a defense against competitors","Provides a barrier to entry","Generates increased market share"]},{"ch":6,"n":16,"title":"Differentiation","note":"العميل يقدّر فرقًا في الخدمة أو المنتج وده ينعكس على الشراء أو التجديد. EPROM مثال لتطبيق السؤال: هل تنسيق التشغيل والصيانة يرفع الاعتمادية بما يبرر اختيار الخدمة؟","lines":["Porter’s competitive strategies","Differentiation- involves the creation of a product or service that is perceived throughout the industry as unique. Can be associated with design, brand image, technology, features, dealer network, or customer service","Lowers customers sensitivity to price","Increases buyer loyalty","Barrier to entry","Can generate higher profits"]},{"ch":6,"n":17,"title":"Cost Focus / Differentiation Focus","note":"ابدأ بتعريف الشريحة. Cost Focus يعني ميزة تكلفة في نفس الشريحة. Differentiation Focus يعني قيمة مميزة تلبي احتياجها الخاص.","lines":["Porter’s competitive strategies","Cost Focus- low-cost competitive strategy that focuses on a particular buyer group or geographic market and attempts to serve only this niche to the exclusion of others","Differentiation Focus- concentrates on a particular buyer group, product line segment, or geographic market to serve the needs of a narrow strategic market more effectively than its competitors"]},{"ch":6,"n":18,"title":"Porter matrix","note":"أعد بناء المصفوفة: السوق الواسع مع التكلفة = Cost Leadership. مع التميز = Differentiation. في النطاق الضيق يطلع نوعا Focus.","lines":[]},{"ch":6,"n":19,"title":"Competitive risks","note":"احسب ماذا يحدث لو المنافس قلّد الخدمة، أو ظهرت تقنية تقلل التكلفة، أو العميل بدّل أولوياته. كل ميزة لها سبب واضح ممكن يضعف.","lines":["Risks in Competitive Strategies"]},{"ch":6,"n":20,"title":"Stuck in the Middle","note":"لو الوحدة مشتتة بين وعود مكلفة للعميل وسعر ضاغط، اسأل عن ميزة يقدر العميل يلمسها والعمليات اللي تدعمها.","lines":["Issues in Competitive Strategies","Stuck in the middle- when a company has no competitive advantage and is doomed to below-average performance"]},{"ch":6,"n":21,"title":"Focus and Customer Needs","note":"الشركات الصغيرة ممكن تكتسب ميزة بمعرفة شريحة أضيق وخدمة احتياجها بشكل أفضل. احسب حجم السوق وتكلفة الخدمة واحتمال دخول منافس.","lines":["Issues in Competitive Strategies","Entrepreneurial firms follow focus strategies where they focus their product or service on customer needs in a market segment and differentiate based on quality and service"]},{"ch":6,"n":22,"title":"Competitive position · مراجعة","note":"جاوب بدليلين: مين العميل؟ وليه يختارك؟ لو الإجابة مش واضحة، حدّد فرق تجربة أو تكلفة قابل للقياس.","lines":[]},{"ch":6,"n":23,"title":"Fragmented Industry","note":"في سوق فيه موردين كتير وحصص صغيرة، حجم المنافسة المحلي والقنوات قد يكون أهم من ترتيب الشركات على مستوى السوق كله.","lines":["Industry Structure and Competitive Strategy","Fragmented industry- many small- and medium-sized companies compete for relatively small shares of the total market","Products are typically in early stages of product life cycle","Focus strategies are used"]},{"ch":6,"n":24,"title":"Consolidated Industry","note":"لما عدد قليل يسيطر على معظم السوق، توقع رد فعل المنافسين الأقوياء واختبر السيناريو قبل دخول شريحة أو تغيير السعر.","lines":["Industry Structure and Competitive Strategy","Consolidated industry- domination by a few large companies","Emphasis on cost and service","Economies of scale","Regional and national brands","Slower growth over capacity","Knowledgeable buyers"]},{"ch":6,"n":25,"title":"Hyper-competition","note":"لو دورة تقليد الميزة قصيرة، ركّز على القدرة على التجديد. اسأل ما الذي نقدر نطوره تاني بعد ما السوق يقلّد أول خطوة.","lines":["Hyper-competition and Competitive Advantage Sustainability","Competitive advantage in a hyper-competitive market is characterized by a continuous series of multiple short- term initiatives that replace current products with new products before competitors can do so.","Leads to an over emphasis on short-term tactics"]},{"ch":6,"n":26,"title":"Competitive Tactics","note":"الاستراتيجية اختيار طريق مستمر، والتكتيك ينفّذ الخطوة في وقت ومكان محددين. اختار شريحة تجريبية وحدد نتيجة توقف التجربة أو توسعها.","lines":["Competitive Tactics","Tactic- a specific operating plan that details how a strategy is going to be implemented in terms of when and where it is to be put into action","Narrower in scope and shorter in time horizon than strategies"]},{"ch":6,"n":27,"title":"When and Where to Compete","note":"حدد توقيت دخول السوق ومكانه. عرض تجريبي في شريحة قليلة الخدمة يختلف عن مواجهة منافس في أكبر قطاع عنده.","lines":[]},{"ch":6,"n":28,"title":"First and Late Movers","note":"الأول يتعلم ويكوّن قاعدة عملاء، والمتأخر يستفيد من وضوح الطلب وتعلم السوق. قارِن قيمة السبق بمخاطر الدخول المبكر.","lines":["Timing Tactics: When to Compete","Timing Tactics- when a company implements a strategy","First movers","Late movers"]},{"ch":6,"n":29,"title":"Offensive / Defensive Tactics","note":"Frontal مواجهة مباشرة، Flanking يبدأ من مساحة أقل خدمة، وBypass يغير نوع الحل. الدفاع يقلل جاذبية الهجوم أو يرفع صعوبته. اختبر التكتيك على شريحة واضحة.","lines":["Offensive tactics","Frontal assault","Flanking maneuver","Bypass attack","Encirclement","Guerrilla warfare","Defensive tactics","Raise structural barriers","Increase expected retaliation","Lower the inducement for attack","Market Location: Where to Compete","Market location tactics- where a company implements a strategy"]},{"ch":6,"n":30,"title":"Cooperative Strategies","note":"الشراكة ممكن تجمع خبرة تشغيل أو تكنولوجيا أو مشتري محتمل. حدّد مكسب كل طرف، ما الذي يشارك، وكيف تحكم على نجاح الاتفاق.","lines":["Cooperative Strategies- used to gain a competitive advantage within an industry by working with other firms"]},{"ch":6,"n":31,"title":"Collusion","note":"السلايد يشرح التواطؤ على الإنتاج والسعر. في المناقشة فرّق بين تعاون يخلق خدمة أو قدرة جديدة وسلوك يضعف المنافسة على حساب العميل.","lines":["Collusion- the active cooperation of firms within an industry to reduce output and raise prices to avoid economic law of supply and demand"]},{"ch":6,"n":32,"title":"Strategic Alliances","note":"الشراكة الاستراتيجية تنسق موارد أطراف مستقلة. مثال MOPCO وشركائها يوضح وجود أدوار للتطوير والمشتري المحتمل. اتفاق المبادئ مرحلة مبكرة في المثال.","lines":["Strategic Alliances- a long-term cooperative arrangement between two or more independent firms or business units that engage in business activities for mutual economic gain","Used to:","Obtain or learn new capabilities","Obtain access to specific markets","Reduce financial risk","Reduce political risk"]},{"ch":6,"n":33,"title":"Cooperative Agreements","note":"قارن JV والترخيص وشراكة سلسلة القيمة عند الاختيار. ثلاثة أسئلة: مين يستثمر؟ مين يسيطر؟ ومين يتحمّل خطر الفشل؟","lines":["Types of Cooperative Agreements","Mutual Service Consortia","Joint Venture","Licensing Arrangements","Value-Chain Partnerships"]},{"ch":6,"n":34,"title":"Chapter 6 Discussion","note":"قدامك دقيقة: اختار شريحة ونوع ميزة وتكتيك دخول. زميلك يسألك إيه المؤشر اللي هيخليك توسّع أو توقف؟","lines":["What industry forces might cause a propitious niche","to disappear?","Is it possible for a company or business unit to follow","a cost leadership and a differentiation strategy","simultaneously? Why or why not?","Is it possible for a company to have a sustainable competitive","advantage when its industry becomes hyper-competitive?","What are the advantages and disadvantages of being a","first mover in an industry? Give some examples","of first movers and late mover firms.","Why are strategic alliances temporary?"]},{"ch":6,"n":35,"title":"Chapter 6 Credits","note":"مرجع النص هو ملف Chapter 6 اللي رفعته. الملخصات والأمثلة التطبيقية مكتوبة لتمرين الجروب.","lines":["PowerPoint created by:","Ronald Heimler","Dowling College- MBA","Georgetown University- BS Business Administration","Adjunct Professor- LIM College, NY","Adjunct Professor- Long Island University, NY","Lecturer- California State Polytechnic University, Pomona, CA","President- Walter Heimler, Inc."]},{"ch":7,"n":1,"title":"Corporate Strategy","note":"الانتقال من العميل والسوق إلى الشركة ككل. النهارده هنحدد اتجاه النمو وطريقة توزيع رأس المال ودور الشركة الأم.","lines":["STRATEGIC MANAGEMENT & BUSINESS POLICY","12TH EDITION","THOMAS L. WHEELEN       J. DAVID HUNGER"]},{"ch":7,"n":2,"title":"Corporate Strategy","note":"أشر للتلات كلمات. Directional يسأل فين نتحرك، Portfolio إزاي نوزع رأس المال، وParenting إيه قيمة الإدارة المركزية للوحدات.","lines":["Corporate strategy- the choice of direction of the firm as a whole and the management of its business or product portfolio and concerns:","Directional strategy","Portfolio analysis","Parenting strategy"]},{"ch":7,"n":3,"title":"Directional Strategy","note":"Growth توسيع، Stability تثبيت، Retrenchment تقليص أو استعادة الجدوى. القرار يتغير لو اتغير الطلب أو كفاءة النشاط أو قدرته على توليد نقد.","lines":["Directional strategy- the firm’s overall orientation toward growth, stability, or retrenchment"]},{"ch":7,"n":4,"title":"Portfolio Analysis","note":"قارن استخدام رأس المال بين وحدات مختلفة. الهدف تحديد أين تتوقع قيمة أكبر مقابل المخاطر، مع حساب احتياجات الوحدات الحالية.","lines":["Portfolio analysis- industries or markets in which the firm competes through its products and business unites"]},{"ch":7,"n":5,"title":"Parenting Strategy","note":"لو مجموعة تقدر تنقل خبرات من وحدة للتانية، أو تحسن الشراء والحوكمة، اختبر العائد مقابل تكاليف التنسيق.","lines":["Parenting strategy- the manner in which management coordinates activities and transfers resources and cultivates capabilities among product lines and business units"]},{"ch":7,"n":6,"title":"Corporate Directional Strategies","note":"اقرأ الشجرة من الاتجاه العام: توسيع أو تثبيت أو تقليص. بعده تتحرك للأداة المناسبة حسب الفرصة وقدرة الشركة.","lines":["Corporate Directional Strategies"]},{"ch":7,"n":7,"title":"Growth Strategy / External Mechanisms","note":"الاندماج والاستحواذ وسائل لتنفيذ النمو. النمو الداخلي وسيلة تانية. ابدأ بتحديد المكان اللي عايز تنمو فيه ثم قارن الوسيلة.","lines":["Growth Strategy:","Concentration and Diversification","External Mechanisms:","Merger- a transaction involving two or more corporations in which stock is exchanged but in which only one corporation survives","Acquisition- the purchase of a company that is completely absorbed by the subsidiary or division of the acquiring corporation"]},{"ch":7,"n":8,"title":"Concentration vs Diversification","note":"شير إلى Concentration. توسعة MIDOR من 100 إلى 160 ألف برميل يوميًا مثال على زيادة الطاقة جوّه التكرير. اسأل عن الاستغلال والهامش والتكلفة قبل الحكم على العائد.","lines":["Growth Strategy","Concentration","Vertical","Horizontal","Diversification","Concentric","Conglomerate"]},{"ch":7,"n":9,"title":"Vertical Growth","note":"Backward خطوة المورد وForward خطوة الموزع. مثال جهينة: تأمين جزء من اللبن من نشاط تابع يجسّد دخول خطوة المورد.","lines":["Concentration strategies","Vertical growth- taking over the function previously provided by a supplier or by a distributor","Vertical integration- the degree to which a firm operates vertically in multiple locations on an industry’s value chain from extracting raw materials to manufacturing to retailing","Backward integration- assuming a function previously provided by a supplier","Forward integration- assuming a function previously provided by a distributor"]},{"ch":7,"n":10,"title":"Transaction Costs","note":"قارن تكلفة التملك مع تكلفة التعاقد والانقطاع والمتابعة. انخفاض سعر بند واحد قد يقابله استثمار أو مخاطر أكبر عند التملك.","lines":["Concentration strategies","Transaction cost economies- vertical integration is more efficient than contracting for goods and services in the marketplace when the transaction costs of buying on the open market become too great"]},{"ch":7,"n":11,"title":"Full and Taper Integration","note":"التملك الكامل يغطي المرحلة، والتكامل الجزئي يجمع إنتاج داخلي وشراء خارجي. قارِن قيمة التحكم مع مرونة الموردين.","lines":["Full integration- a firm internally makes 100% of its key suppliers and completely controls its distributors","Taper integration- a firm internally produces less than half of its own requirements and buys the rest from outside suppliers"]},{"ch":7,"n":12,"title":"Quasi-integration / Long-term Contracts","note":"علاقة التأثير الجزئي أو عقد طويل قد يحسن استقرار الإمداد. اختبر التزامات الكميات والجودة ومخاطر الاعتماد على طرف واحد.","lines":["Quasi-integration- a company does not make any of its key supplies but purchases most of its requirements from outside suppliers that are under its partial control","Long-term contracts- agreements between 2 firms to provide agreed-upon goods and services to each other for a specific period of time"]},{"ch":7,"n":13,"title":"Vertical integration · مراجعة","note":"ارسم المورد، النشاط، الموزع. حين تشرح ERC وCORC، قل إنهم مراحل مرتبطة، وتحتاج دليل ملكية وسيطرة لو هتسميه تكاملًا رأسيًا لشركة واحدة.","lines":[]},{"ch":7,"n":14,"title":"Horizontal Growth","note":"توسع في نفس المرحلة عبر أسواق أو منتجات. اختبر فرق التوسع الأفقي عن دخول خطوة المورد أو الموزع.","lines":["Horizontal growth- expansion of operations into other geographic locations and/or increasing the range of products and services offered to current markets","Horizontal growth is achieved through:","Internal development","Acquisitions","Strategic alliances","Horizontal integration- the degree to which a firm operates in multiple geographic locations at the same point on an industry’s value chain"]},{"ch":7,"n":15,"title":"International Entry","note":"التصدير أو الترخيص أو JV أو الاستحواذ أو تأسيس نشاط جديد تختلف في السيطرة وسرعة الدخول والاستثمار. اختار على حسب الخطر والقدرة المطلوبة.","lines":["International Entry Options for Horizontal Growth","Exporting","Licensing","Franchising","Joint Venture","Acquisitions","Green-Field Development","Production Sharing","Turn-key Operations","BOT Concept","Management Contracts"]},{"ch":7,"n":16,"title":"Related Diversification","note":"دخول نشاط مرتبط يستفيد من قدرة موجودة. اذكر القدرة المشتركة والاحتياج الجديد، وقِس قيمة نقل القدرة.","lines":["Diversification Strategies","Concentric (Related) Diversification- growth into a related industry when a firm has a strong competitive position but attractiveness is low"]},{"ch":7,"n":17,"title":"Synergy","note":"لو الفرق المشتركة قللت التكاليف أو حسنت الجودة، اطرح تكلفة الدمج والتنسيق من المنفعة. الباقي دليل أقوى على التآزر.","lines":["Diversification Strategies","Synergy- when two businesses will generate more profits together than they could separately"]},{"ch":7,"n":18,"title":"Unrelated Diversification","note":"لما تضيف نشاط مختلف، اختبر إيه القيمة اللي الإدارة الحالية تقدر تقدمها. اسأل عن البديل وهو الاستثمار من خلال مالك لديه خبرة تناسب النشاط.","lines":["Diversification Strategies","Conglomerate (Unrelated) Diversification- growth into an unrelated industry","Management realizes that the current industry is unattractive","Firm lacks outstanding abilities or skills that it could easily transfer to related products or services in other industries"]},{"ch":7,"n":19,"title":"Directional Strategy Choices","note":"جرّب مقارنة ثلاثة اختيارات بقيد واحد، مثل رأس المال المتاح. حدد لكل خيار المكسب المتوقع وأكبر مخاطرة.","lines":["Controversies in Directional Strategies","Is vertical growth better than horizontal growth?","Is concentration better than diversification?","Is concentric diversification better than conglomerate diversification?"]},{"ch":7,"n":20,"title":"Stability Strategies","note":"تثبيت النشاط ممكن يبقى قرار متعمد. Pause يديك وقت لاختبار فرضية. No Change يناسب وضعًا مستقرًا. الحفاظ على الربح قصير الأجل يحتاج مراجعة لو التدهور مستمر.","lines":["Stability Strategies- continuing activities without any significant change in direction","Pause/Proceed with caution strategy- an opportunity to rest before continuing a growth or retrenchment strategy","No change strategy- continuance of current operations and policies","Profit Strategies- to do nothing new in a worsening situation but instead to act as though the company’s problems are only temporary"]},{"ch":7,"n":21,"title":"Retrenchment Strategies","note":"لو نشاط يعاني، افصل بين حاجة للإصلاح وحاجة للتقليص. حدّد مشكلة الكفاءة أو السوق والمدة المسموحة للإصلاح.","lines":["Retrenchment Strategies- used when the firm has a weak competitive position in some or all of its product lines from poor performance"]},{"ch":7,"n":22,"title":"Turnaround","note":"حدد إجراء يوقف التدهور ثم ثبّت طريقة العمل الجديدة. اختبر النتيجة بالتدفق النقدي، الخدمة وجودة التنفيذ.","lines":["Retrenchment Strategies","Turnaround strategy- emphasizes the improvement of operational efficiency when the corporation’s problems are pervasive but not critical","Contraction- effort to quickly “stop the bleeding” across the board but in size and costs","Consolidation- stabilization of the new leaner corporation"]},{"ch":7,"n":23,"title":"Captive Company / Sell-out / Divestment","note":"الاعتماد على شريك قوي، بيع الشركة، وبيع وحدة مسارات مختلفة. ناقش ملاءمة كل بديل مع قدرة النشاط على الاستمرار واستقلاله.","lines":["Captive Company Strategy- company gives up independence in exchange for security","Sell-out strategy- management can still obtain a good price for its shareholders and the employees can keep their jobs by selling the company to another firm","Divestment- sale of a division with low growth potential"]},{"ch":7,"n":24,"title":"Bankruptcy and Liquidation","note":"دي حالات متأخرة ضمن Retrenchment. في مناقشة الاستراتيجية، اسأل لو الإدارة كان ممكن تختار بديلًا قبل ما الجدوى تتدهور لهذه المرحلة.","lines":["Bankruptcy- company gives up management of the firm to the courts in return for some settlement of the corporation’s obligations","Liquidation- management terminates the firm"]},{"ch":7,"n":25,"title":"Portfolio Analysis","note":"عرّف وحدة الأعمال والسوق وبعدين اختار أداة المقارنة. السوق اللي بتقيس فيه الحصة لازم يكون واحدًا لكل أرقام المقارنة.","lines":["Portfolio analysis- management views its product lines and business units as a series of investments from which it expects a profitable return","Popular portfolio analysis techniques include:","BCG Matrix","GE Business Screen"]},{"ch":7,"n":26,"title":"BCG · Stars and Question Marks","note":"Stars نمو عالي وحصة نسبية عالية. Question Marks نمو عالي وحصة أقل. قارن تكلفة اكتساب الحصة مع فرص الربح.","lines":["BCG Matrix","Question marks- new products with the potential for success but require a lot of cash for development","Stars- market leaders at the peak of their product cycle and are able to generate enough cash to maintain their high market share and usually contribute to the company’s profits"]},{"ch":7,"n":27,"title":"BCG · Cash Cows and Dogs","note":"Cash Cow حصة قوية في سوق أبطأ نموًا. Dog منخفض على المحورين. الحكم العملي يحتاج نقد وارتباط الوحدة بباقي المحفظة.","lines":["BCG Matrix","Cash cows- products that bring in far more money than is needed to maintain their market share","Dogs- products with low market share and do not have the potential to bring in much cash"]},{"ch":7,"n":28,"title":"BCG Matrix","note":"مثال تدريبي: حصتك 20% وأكبر منافس 40%، الحصة النسبية 0.5. لو النمو مرتفع يبقى موقعك Question Mark بالافتراض المبسط.","lines":["BCG Matrix (Portfolio Analysis)"]},{"ch":7,"n":29,"title":"BCG Limitations","note":"معدل النمو والحصة وحدهم محدودين. افتح نقاش عن الهامش، السيولة، المخاطر ودقة تعريف السوق.","lines":["BCG Matrix- Limitations","Use of highs and lows to form categories is too simplistic","Link between market share and profitability is questionable","Growth rate is only one aspect of industry attractiveness","Product lines or business units are considered only in relation to one competitor","Market share is only one aspect of overall competitive position"]},{"ch":7,"n":30,"title":"GE Business Screen","note":"المحورين جاذبية الصناعة وقوة الوحدة. درّب الجروب على وزن ثلاثة عوامل مثل النمو والهامش والمخاطر، ثم ثلاثة أدلة على القوة.","lines":["GE Business Screen (Portfolio Analysis)","A","Winners","Winners","B","C","Question","Marks","D","F","Average","Businesses","E","Winners","Losers","G","Losers","H","Losers","Profit","Producers","Strong","Average","Weak","Low","Medium","High","Business Strength/Competitive Position","Industry Attractiveness"]},{"ch":7,"n":31,"title":"GE Limitations","note":"اختيارات العوامل والأوزان والتقييمات بتأثر على النتيجة. جرّب تغيير وزن واحد واختبر هل التوصية ثابتة.","lines":["GE Business Screen- Limitations","Complex and cumbersome","Numerical estimates of industry attractiveness and business strength/competitive position give the appearance of objective, but are actually subjective judgments that can vary from person to person","Cannot effectively depict the positions of new products and business units in developing industries"]},{"ch":7,"n":32,"title":"Portfolio Advantages","note":"المصفوفات تسهّل عرض الاختيارات ومناقشة مفاضلة رأس المال. استخدمها لطرح أسئلة واضحة لكل وحدة.","lines":["Advantages and Limitations of Portfolio Analysis","Advantages:","Encourages top management to evaluate each of the corporation’s businesses individually and to set objectives and allocate resources for each","Stimulates the use of externally oriented data to supplement management’s judgment","Raises the issue of cash flow availability to use in expansion and growth"]},{"ch":7,"n":33,"title":"Portfolio Limitations","note":"النتيجة بتخفي تفاصيل زي تبادل القدرات بين الوحدات. راجع النقد والمخاطر قبل القرار، خصوصًا لو نتيجة وحدتين متقاربة.","lines":["Advantages and Limitations of Portfolio Analysis","Limitations:","Defining product/market segments is difficult","Suggest the use of standard strategies that can miss opportunities or be impractical","Provides an illusion of scientific rigor when in reality positions are based on subjective judgments","Value-laden terms such as cash cow and dog can lead to self-fulfilling prophecies","Lack of clarity on what makes an industry attractive or where a product is in its life cycle"]},{"ch":7,"n":34,"title":"Strategic Alliance Portfolio","note":"اتبع دور كل شريك والاعتماد المتبادل. قارِن النتائج المتكررة والأهداف المتعارضة بين الشراكات.","lines":["Managing a Strategic Alliance Portfolio","Developing and implementing a portfolio strategy for each business unit and a corporate policy for managing all the alliances of the entire company","Monitoring the alliance portfolio in terms of implementing business units’ strategies and corporate strategy and policies","Coordinating the portfolio to obtain synergies and avoid conflicts among alliances","Establishing an alliance management system to support other tasks of multi-alliance management"]},{"ch":7,"n":35,"title":"Corporate Parenting","note":"الشركة الأم تخلق قيمة إذا عندها قدرة واضحة قابلة للنقل. مثال تدريبي: فريق Reliability يخدم عدة مواقع ويقيس التوقفات المتجنبة مقارنة بتكلفة التنسيق.","lines":["Corporate parenting- views a corporation in terms of resources and capabilities that can be used to build business unit value as well as generate synergies across business units","Generates corporate strategy by focusing on the core competencies of the parent corporation and the value created from the relationship between the parent and its businesses"]},{"ch":7,"n":36,"title":"Developing Corporate Parenting","note":"ابدأ باحتياج الوحدة، واعرض القدرة التي يملكها المركز، وما الذي سيجري تحسينه، وأقرب مقياس للتحقق.","lines":["Developing a Corporate Parenting Strategy","Examine each business unit in terms of its strategic factors","Examine each business unit in terms of areas in which performance can be improved","Analyze how well the parent corporation fits with the business unit"]},{"ch":7,"n":37,"title":"Horizontal Strategy / Multipoint Competition","note":"التنسيق بين الوحدات ممكن يخلق تآزرًا. والمنافسة على أكثر من سوق تغير توقع رد فعل الشركات وتكلفة معركة سعرية في موقع واحد.","lines":["Horizontal Strategy and Multipoint Competition","Horizontal strategy- cuts across business unit boundaries to build synergy across business units and to improve competitive position in one of more business units","Multipoint competition- large multi-business corporations compete against other large multi-business firms in a number of markets"]},{"ch":7,"n":38,"title":"Chapter 7 Discussion","note":"قُل توصية ومبرر ومؤشر، وبعدها اذكر معلومة واحدة لو ظهرت تغير توصيتك.","lines":["How does horizontal growth differ from vertical growth","as a corporate strategy? From concentric diversification?","What are the tradeoffs between an internal and an external","growth strategy? Which approach is best as an international","entry strategy?","Is stability really a strategy or just a term for no strategy?","Compare and contrast SWOT analysis with portfolio","analysis.","How is corporate parenting different from portfolio analysis?","How is it alike? Is it a useful concept in a global industry?"]},{"ch":7,"n":39,"title":"Chapter 7 Credits","note":"مرجع النص هو ملف Chapter 7 بالكورس. الأمثلة المصرية والأسئلة التدريبية إضافات لتوضيح طريقة الشرح.","lines":["PowerPoint created by:","Ronald Heimler","Dowling College- MBA","Georgetown University- BS Business Administration","Adjunct Professor- LIM College, NY","Adjunct Professor- Long Island University, NY","Lecturer- California State Polytechnic University, Pomona, CA","President- Walter Heimler, Inc."]}],"parts":[{"label":"افتتاحية المحاضرة","detail":"خريطة الكورس · من التحليل إلى القرار","seconds":240,"deck":6,"start":1,"end":2,"note":"ابدأ بخريطة Chapter 1: Environmental Scanning ثم Strategy Formulation ثم Implementation ثم Evaluation & Control. اربط Governance وEthics بمسؤولية القرار، وChapters 4–5 بالأدلة الخارجية والداخلية. اطلب من كل زميل يسمي سؤالًا واحدًا هيجاوب عليه.","question":"إيه السؤال المشترك اللي هينقلنا من التحليل للعرض؟","answer":"بعد ما عرفنا وضع السوق وقدرات الشركة، نقرر إزاي ننافس جوّه كل نشاط، وفين نوجّه الاستثمار على مستوى الشركة."},{"label":"التسجيل الأصلي","detail":"NotebookLM · الجولة الأولى في الفصلين","seconds":1249,"audio":"overview","deck":6,"start":1,"end":35,"note":"اسمع التسجيل الأصلي، واستخدم قائمة السلايدات عشان تتابع Chapter 6 أو Chapter 7 وقت الانتقال. سجّل ملاحظة واحدة عن طريقة المنافسة وملاحظة عن قرار نمو أو تخصيص رأسمال.","question":"وأنت بتسمع، اسأل نفسك: المثال اللي اتقال يجاوب عن العميل ولا عن الشركة ككل؟","answer":"لو السؤال عن القيمة للعميل داخل سوق محدد فهو Business Strategy. لو عن اتجاه النمو أو المحفظة فهو Corporate Strategy."},{"label":"Chapter 6 · اختيار المنافسة","detail":"Situation Analysis · SFAS · TOWS · Porter","seconds":1020,"audio":"competition","deck":6,"start":2,"end":34,"note":"وقت الاستماع، تتبّع العناوين في قائمة السلايدات بالترتيب. في آخر دقيقتين اختار عاملًا من SWOT، اقرنه بعامل من الجانب الآخر، واكتب بديل TOWS. بعده حدّد هل طريقة المنافسة تكلفة أو تميّز، والسوق واسع أو ضيق.","question":"وزن 0.20 وتقييم 4. احسب المساهمة، ثم اقترح بديل SO لمقدم خدمات O&M يستهدف مصافي تبحث عن اعتمادية.","answer":"المساهمة 0.80. بديل SO تدريبي: استغلال قدرة الشركة على دمج التشغيل والصيانة لتقديم عقد متكامل تُقاس نتيجته بالـAvailability والتوقفات وتجديد العقد."},{"label":"Chapter 7 · قرار النمو","detail":"Directional Strategy · Concentration · Diversification","seconds":960,"audio":"growth","deck":7,"start":2,"end":24,"note":"اقرأ اتجاه الشركة أولًا ثم فروع Growth. أشر إلى Concentration عند مثال MIDOR، وإلى Backward Integration عند مثال جهينة. في الدقيقتين الأخيرتين اشرح الفرق بين زيادة إنتاج نفس النشاط ودخول نشاط جديد.","question":"صنّف توسعة MIDOR، وبعدين سمّي رقمًا إضافيًا محتاجه قبل ما تحكم على نجاح التوسعة.","answer":"Growth by Concentration في التكرير. مثال على الرقم الإضافي استغلال الطاقة الفعلي أو هامش التكرير الإضافي عبر فترة مناسبة."},{"label":"Chapter 7 · توزيع الاستثمار","detail":"BCG · GE · Corporate Parenting","seconds":1552,"audio":"portfolio","deck":7,"start":25,"end":38,"note":"شغّل الحلقة وافتح BCG وGE عند ظهور أسمائهم في الشرح. في آخر دقيقتين صنّف مثال الحصة النسبية. بعده اذكر معيارًا تاني من GE ممكن يغيّر قرار تخصيص رأس المال.","question":"حصتك 20% وأكبر منافس 40%. النمو مرتفع. تصنّف الوحدة فين؟ وإيه مقياس ممكن يغيّر القرار؟","answer":"0.5 حصة نسبية. موقع Question Mark في المثال، بافتراض الحد 1 والمحور الرأسي مرتفع. ربحية الوحدة أو قدرة المجموعة على نقل خبرة مفيدة قد يغيّر قرار الاستثمار."},{"label":"تطبيق للمجموعة","detail":"مفاضلة بين زيادة الطاقة ورفع قيمة المزيج","seconds":259,"deck":7,"start":8,"end":19,"note":"قسّموا 4:19 إلى دقيقة لكل بديل، ودقيقة للمفاضلة، والباقي للدفاع عن القرار. افترضوا ميزانية واحدة لمشروعين تدريبيين: رفع القدرة في التكرير أو تحسين قيمة مزيج المنتجات. استخدموا MIDOR وERC لفهم طبيعة القرار، والأرقام اللي المجموعة تضيفها لازم تتقال بوضوح إنها افتراضات.","question":"اختار البديل واكتب المكسب المتوقع، أكبر مخاطرة، ومعلومة واحدة تغيّر رأيك.","answer":"لو القيد حجم الإنتاج وعندي طلب وهامش يغطي التكلفة، أرجح التوسعة. لو القيد جودة أو قيمة المزيج، أختبر التطوير. أراجع الطلب والهامش ومعدل الاستغلال ومخاطر التنفيذ تحت سيناريوهات قابلة للمقارنة."},{"label":"مراجعة وتسليم","detail":"إجابتان في دقيقتين","seconds":120,"deck":7,"start":37,"end":38,"note":"كل واحد يقول في 30 ثانية الفرق بين How to Compete وWhere to Invest. بعد كده حدّدوا حد يشاور على السلايد، وحد يختم بجملة انتقال من غير إعادة شرح الجزء السابق.","question":"إزاي تثبت إن الشركة الأم أضافت قيمة فعلًا؟","answer":"حدّد قدرة نقلتها لوحدة، وقِس نتيجتها مقارنة بالوضع السابق أو البديل، واطرح تكلفة التنسيق."}],"tracks":[{"id":"overview","title":"إزاي الشركات بتنافس وتتوسع في السوق المصري","display":"التسجيل الأصلي","expected":1249,"part":1},{"id":"competition","title":"إزاي تختار استراتيجية المنافسة وتتجنب فخ التشتت","display":"شرح Chapter 6","expected":898,"part":2},{"id":"growth","title":"إزاي الشركات بتختار بين التوسع والتنوع","display":"شرح النمو في Chapter 7","expected":812,"part":3},{"id":"portfolio","title":"إزاي الشركات القابضة بتوزع رأس المال","display":"شرح المحفظة في Chapter 7","expected":1432,"part":4}]}</script>
+
+<script>
+"use strict";
+const byId = (id) => document.getElementById(id);
+const data = JSON.parse(byId('lesson-data').textContent);
+const grouped = new Map([6,7].map(ch => [ch,data.slides.filter(slide => slide.ch === ch)]));
+const byTrack = new Map(data.tracks.map(track => [track.id,track]));
+const audio = byId('audio');
+const timerText = byId('timer-time');
+const agenda = byId('agenda');
+const slideSelect = byId('slide-select');
+const storageKey = 'emba-strategy-90-progress-v1';
+const format = (seconds) => {
+  const s = Math.max(0,Math.floor(seconds));
+  const lead = s < 3600 ? String(Math.floor(s / 60)).padStart(2,'0') : Math.floor(s / 3600) + ':' + String(Math.floor(s / 60) % 60).padStart(2,'0');
+  return lead + ':' + String(s % 60).padStart(2,'0');
+};
+
+function loadCompleted() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    return new Set(Array.isArray(saved) ? saved.filter(i => Number.isInteger(i) && i >= 0 && i < data.parts.length) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+const completed = loadCompleted();
+let partPos = 0;
+let currentChapter = 6;
+let currentSlide = 1;
+let left = data.parts[0].seconds;
+let endAt = null;
+let currentTrack = '';
+let playbackSpeed = 1;
+let totalTime = 0;
+
+for(const [i,part] of data.parts.entries()) {
+  part.startTime = totalTime;
+  totalTime += part.seconds;
+  part.endTime = totalTime;
+  const button = document.createElement('button');
+  const title = document.createElement('span');
+  const time = document.createElement('span');
+  const check = document.createElement('span');
+  title.textContent = part.label;
+  time.className = 'time';
+  time.textContent = format(part.seconds);
+  check.className = 'state';
+  check.textContent = 'مكتمل';
+  check.hidden = true;
+  button.type = 'button';
+  button.className = 'agenda-item';
+  button.append(title,time,check);
+  button.addEventListener('click',() => setPart(i));
+  agenda.append(button);
+}
+
+function drawAgenda() {
+  let finishedSeconds = 0;
+  for(const [i,button] of [...agenda.children].entries()) {
+    button.setAttribute('aria-current',i === partPos ? 'true' : 'false');
+    button.lastElementChild.hidden = !completed.has(i);
+    if(completed.has(i)) finishedSeconds += data.parts[i].seconds;
+  }
+  byId('completed-count').textContent = completed.size + ' / ' + data.parts.length;
+  byId('overall').value = finishedSeconds;
+  byId('mark-done').textContent = completed.has(partPos) ? 'الجزء مكتمل' : 'علّم الجزء كمكتمل';
+  byId('mark-done').setAttribute('aria-pressed',String(completed.has(partPos)));
+}
+
+function timerUI() {
+  timerText.textContent = format(left);
+  byId('timer-toggle').textContent = endAt === null ? (left < data.parts[partPos].seconds && left > 0 ? 'كمّل الوقت' : 'ابدأ الوقت') : 'إيقاف مؤقت';
+}
+
+function updateClock() {
+  if(endAt === null) return;
+  left = Math.max(0,Math.ceil((endAt - Date.now()) / 1000));
+  if(left === 0) endAt = null;
+  timerUI();
+}
+window.setInterval(updateClock,250);
+
+function setPart(pos,{applyTrack=true}={}) {
+  if(!data.parts[pos]) return;
+  partPos=pos;
+  const part=data.parts[pos];
+  left=part.seconds;
+  endAt=null;
+  timerUI();
+  drawAgenda();
+  byId('part-range').textContent = format(part.startTime) + ' – ' + format(part.endTime);
+  byId('part-title').textContent = part.label;
+  byId('part-detail').textContent = part.detail;
+  byId('part-note').textContent = part.note;
+  byId('part-question').textContent = part.question;
+  byId('part-answer').textContent = part.answer;
+  byId('next-part').disabled = pos === data.parts.length-1;
+  byId('part-answer').parentElement.open = false;
+  setChapter(part.deck,part.start);
+  if(applyTrack && part.audio) setTrack(part.audio);
+}
+
+byId('timer-toggle').addEventListener('click',() => {
+  if(endAt !== null) {
+    updateClock();
+    endAt=null;
+  } else {
+    if(left === 0) left=data.parts[partPos].seconds;
+    endAt=Date.now()+left*1000;
+  }
+  timerUI();
+});
+byId('timer-reset').addEventListener('click',() => {
+  left=data.parts[partPos].seconds;
+  endAt=null;
+  timerUI();
+});
+byId('mark-done').addEventListener('click',() => {
+  if(completed.has(partPos)) completed.delete(partPos); else completed.add(partPos);
+  try { localStorage.setItem(storageKey,JSON.stringify([...completed])); } catch {}
+  drawAgenda();
+});
+byId('next-part').addEventListener('click',() => setPart(partPos+1));
+
+function setChapter(ch,index=1) {
+  currentChapter=Number(ch);
+  byId('chapter').value=String(ch);
+  const options=grouped.get(currentChapter).map(s => {
+    const o=document.createElement('option');
+    o.value=String(s.n);
+    o.textContent=s.n+' · '+s.title;
+    return o;
+  });
+  slideSelect.replaceChildren(...options);
+  setSlide(index);
+}
+
+
+function setSlide(n) {
+  const list=grouped.get(currentChapter);
+  const slide=list[n-1];
+  if(!slide) return;
+  currentSlide=slide.n;
+  slideSelect.value=String(currentSlide);
+  byId('slide-title').textContent=slide.title;
+  byId('slide-stamp').textContent='CHAPTER '+currentChapter+' / '+currentSlide;
+  byId('slide-count').textContent=currentSlide+' / '+list.length;
+  byId('speaker-text').textContent=slide.note;
+  byId('prev-slide').disabled=currentSlide===1;
+  byId('next-slide').disabled=currentSlide===list.length;
+  const box=byId('slide-content');
+  box.replaceChildren();
+  const original=byId('img-'+currentChapter+'-'+currentSlide);
+  if(original) {
+    const img=document.createElement('img');
+    img.className='slide-image';
+    img.alt=slide.title+' — original PowerPoint view';
+    img.src='data:image/png;base64,'+original.textContent.trim();
+    box.append(img);
+    byId('deck-caption').textContent='صورة السلايد من ملف PowerPoint، مع شرح بالعربي.';
+  } else {
+    byId('deck-caption').textContent='النص المستخرج من ملفات PowerPoint، مع شرح بالعربي.';
+    if(slide.lines.length) {
+      const ul=document.createElement('ul');
+      for(const line of slide.lines) {
+        const li=document.createElement('li');
+        li.textContent=line;
+        ul.append(li);
+      }
+      box.append(ul);
+    } else {
+      const p=document.createElement('p');
+      p.className='graphic';
+      p.dir='rtl';
+      p.textContent='السلايد الأصلي رسومي. تابع شرحه في الملاحظات المجاورة.';
+      box.append(p);
+    }
+  }
+}
+
+byId('chapter').addEventListener('change',e => setChapter(Number(e.target.value)));
+slideSelect.addEventListener('change',e => setSlide(Number(e.target.value)));
+byId('prev-slide').addEventListener('click',() => setSlide(currentSlide-1));
+byId('next-slide').addEventListener('click',() => setSlide(currentSlide+1));
+
+for(const track of data.tracks) {
+  const option=document.createElement('option');
+  option.value=track.id;
+  option.textContent=track.display+' · '+format(track.expected);
+  byId('track').append(option);
+}
+byId('audio-total').textContent=format(data.tracks.reduce((sum,track) => sum+track.expected,0));
+function setTrack(id) {
+  const track=byTrack.get(id);
+  if(!track || currentTrack===id) return;
+  currentTrack=id;
+  byId('track').value=id;
+  byId('track-title').textContent=track.title;
+  byId('audio-status').textContent='جاري تجهيز التسجيل…';
+  audio.pause();
+  audio.src='./audio/'+id+'.m4a';
+  audio.playbackRate=playbackSpeed;
+  audio.load();
+}
+
+byId('track').addEventListener('change',e => {
+  const track=byTrack.get(e.target.value);
+  setPart(track.part,{applyTrack:false});
+  setTrack(track.id);
+});
+audio.addEventListener('loadedmetadata',() => {byId('audio-status').textContent='';});
+audio.addEventListener('error',() => {
+  if(audio.hasAttribute('src')) byId('audio-status').textContent='تعذّر تشغيل التسجيل في المتصفح الحالي.';
+});
+document.querySelectorAll('[data-speed]').forEach(button => button.addEventListener('click',() => {
+  playbackSpeed=Number(button.dataset.speed);
+  audio.playbackRate=playbackSpeed;
+  document.querySelectorAll('[data-speed]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+}));
+
+setPart(0);
+setTrack('overview');
+
+</script>
+</body>
+</html>
