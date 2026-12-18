@@ -1,0 +1,68 @@
+name: Publish Business Strategy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - audio/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the study page
+        uses: actions/checkout@v6
+      - name: Prepare GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Import and verify the four original recordings
+        run: |
+          set -euo pipefail
+          mkdir -p audio
+          origin='https://emba-business-strategy-group-3.risengleam1.chatgpt.site/audio'
+          while read -r checksum asset; do
+            if [ ! -f "audio/$asset" ]; then
+              curl --fail --silent --show-error --location --retry 3 --max-time 90                 --proto '=https' --proto-redir '=https'                 "$origin/$asset" --output "audio/$asset"
+            fi
+            printf '%s  %s\n' "$checksum" "audio/$asset" | sha256sum --check --strict
+          done <<'RECORDINGS'
+          a1763a25db3e42cedf1d1c2ac639600d725cd5d9d8831f4d67e3d32ec9c58efc competition.m4a
+          8852744b0a2d9345291fb8dc66efeec42090c46e6050ac34371e6d41f2abe0fc growth.m4a
+          c7849773de953acee94aadc2b0e1cec86f0225a6da53669cff871e8303fbcc84 overview.m4a
+          07a1414a4be7136cd4b95d9ce27c939bb3300145290600c3bbf94a71ef8c320f portfolio.m4a
+          RECORDINGS
+      - name: Store the verified recordings in the repository
+        run: |
+          git add -- audio
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Add the four original NotebookLM recordings'
+            git push origin HEAD:refs/heads/main
+          fi
+      - name: Prepare static site files
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r audio _site/
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Publish the site
+        id: deployment
+        uses: actions/deploy-pages@v4
